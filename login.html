@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Zen Apartment</title>
+    <meta name="description"
+        content="Login to your Zen Apartment account to save properties and access exclusive features.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <!-- Header (simplified) -->
+    <header>
+        <div class="container header-container"
+            style="display: flex; justify-content: center; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartment" style="max-height: 50px;">
+            </a>
+        </div>
+    </header>
+
+    <div class="auth-page-container">
+        <div class="auth-card">
+            <h2 id="login-header-title" class="text-center" style="margin-bottom: 30px;">Sign in to your account</h2>
+
+            <!-- Login Toggle Tabs -->
+            <div class="login-tabs" style="display: flex; border-bottom: 2px solid #eee; margin-bottom: 30px;">
+                <button id="tabEmail" class="tab-btn active" onclick="switchLoginTab('email')"
+                    style="flex: 1; padding: 15px; border: none; background: none; font-weight: 600; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); cursor: pointer;">
+                    Email
+                </button>
+                <button id="tabPhone" class="tab-btn" onclick="switchLoginTab('phone')"
+                    style="flex: 1; padding: 15px; border: none; background: none; font-weight: 600; color: #999; border-bottom: 2px solid transparent; cursor: pointer;">
+                    Phone
+                </button>
+            </div>
+
+            <div id="auth-error" class="error-message"
+                style="display: none; color: #dc3545; margin-bottom: 15px; font-size: 0.9rem; background: #fff5f5; padding: 10px; border-radius: 4px; border-left: 3px solid #dc3545;">
+            </div>
+
+            <!-- Email Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+
+                <div class="text-right" style="margin-bottom: 20px; text-align: right;">
+                    <a href="forgot-password.html" class="auth-link-sm">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Login</button>
+            </form>
+
+            <!-- Phone Login Form -->
+            <div id="phoneLoginForm" style="display: none;">
+                <div id="recaptcha-container"></div>
+
+                <!-- Step 1: Phone Input -->
+                <div id="phoneStep1">
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="+44 7911 123456"
+                            style="font-size: 1.1rem; letter-spacing: 0.5px;">
+                        <small style="color: #666; display: block; margin-top: 5px;">Include country code (e.g.
+                            +44)</small>
+                    </div>
+                    <button id="sendOtpBtn" type="button" class="btn btn-primary" style="width: 100%;">Send OTP</button>
+                </div>
+
+                <!-- Step 2: OTP Input -->
+                <div id="phoneStep2" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <p style="color: #28a745; font-weight: 500;">✓ OTP Sent Successfully</p>
+                        <p style="color: #666; font-size: 0.9rem;">Enter the code sent to your phone</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="otpInput">Validation Code</label>
+                        <input type="text" id="otpInput" placeholder="123456" maxlength="6"
+                            style="font-size: 1.2rem; letter-spacing: 5px; text-align: center;">
+                    </div>
+
+                    <button id="verifyOtpBtn" type="button" class="btn btn-primary"
+                        style="width: 100%; margin-bottom: 10px;">Verify & Login</button>
+                    <button type="button" onclick="retryPhoneLogin()" class="btn btn-outline"
+                        style="width: 100%; border: none; color: #666; font-size: 0.9rem;">Change Number /
+                        Retry</button>
+                </div>
+
+                <!-- Loader -->
+                <div id="phoneLoader" style="display: none; text-align: center; padding: 20px;">
+                    <div class="spinner" style="margin: 0 auto 10px;"></div>
+                    <p id="phoneLoaderText">Sending OTP...</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 15px; position: relative;">
+                <span
+                    style="background: #fff; padding: 0 10px; color: #999; font-size: 0.8rem; position: relative; z-index: 1;">OR</span>
+                <div
+                    style="position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #eee; z-index: 0;">
+                </div>
+            </div>
+
+            <button type="button" id="googleLoginBtn" class="btn"
+                style="width: 100%; background: #fff; color: #757575; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: none; font-weight: 500;">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+                    style="width: 18px; height: 18px;">
+                Continue with Google
+            </button>
+            </form>
+
+            <div class="auth-footer text-center" style="margin-top: 20px;">
+                <p>New to Zen Apartment? <a href="signup.html" class="auth-link">Create Account</a></p>
+                <p style="margin-top: 15px;"><a href="index.html" class="auth-link-sm">&larr; Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

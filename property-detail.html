@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | Zen Short Stays</title>
+    <meta name="description" content="Premium short stay apartment details.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/property-detail.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Firebase (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartment">
+            </a>
+            <nav class="nav-links">
+                <ul style="display: flex; gap: 30px; align-items: center;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties-short-stay.html">Short Stays</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#blogs">Blogs</a></li>
+                    <li id="loginBtn"><a href="login.html" class="nav-btn-highlight">Login</a></li>
+                    <li id="accountBtn" style="display: none;"><a href="dashboard.html" class="nav-btn-highlight">My
+                            Account</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="hamburger" style="display: none; cursor: pointer;">
+                    <span>&#9776;</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Detail Content -->
+    <div class="detail-container">
+
+        <!-- 1. HEADER & TITLE -->
+        <div class="pd-header">
+            <h1 id="pd-title" class="pd-title">Loading Property...</h1>
+            <div class="pd-meta">
+                <div class="pd-meta-left">
+                    <span id="pd-rating-row">★ 5.0 · <u>4 reviews</u> · Location</span>
+                </div>
+                <div class="pd-links">
+                    <button class="pd-link-btn">
+                        <span>📤</span> Share
+                    </button>
+                    <button class="pd-link-btn">
+                        <span>♡</span> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. IMAGE GALLERY -->
+        <div class="pd-gallery" id="pd-gallery">
+            <!-- Images Injected via JS -->
+            <div class="pd-gallery-item"></div>
+            <div class="pd-gallery-item"></div>
+            <div class="pd-gallery-item"></div>
+            <div class="pd-gallery-item"></div>
+            <div class="pd-gallery-item"></div>
+        </div>
+
+        <!-- 3. CONTENT GRID (Left Info + Right Sticky) -->
+        <div class="pd-content-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="pd-left-col">
+
+                <!-- Host & Capacity Header -->
+                <div class="pd-section pd-host-row">
+                    <div class="pd-host-info">
+                        <h3 id="host-name">Entire rental unit hosted by Zen Team</h3>
+                        <p id="prop-capacity">2 guests · 1 bedroom · 1 bed · 1 bath</p>
+                    </div>
+                    <img src="assets/zenlogo.jpg" alt="Host" class="pd-host-avatar" id="host-avatar">
+                </div>
+
+                <!-- Highlights -->
+                <div class="pd-section">
+                    <div class="pd-highlights">
+                        <div class="pd-highlight-item">
+                            <div class="pd-highlight-icon">💻</div>
+                            <div class="pd-highlight-text">
+                                <h4>Dedicated workspace</h4>
+                                <p>A private room with wifi that’s well-suited for working.</p>
+                            </div>
+                        </div>
+                        <div class="pd-highlight-item">
+                            <div class="pd-highlight-icon">🔑</div>
+                            <div class="pd-highlight-text">
+                                <h4>Self check-in</h4>
+                                <p>Check yourself in with the lockbox.</p>
+                            </div>
+                        </div>
+                        <div class="pd-highlight-item">
+                            <div class="pd-highlight-icon">📅</div>
+                            <div class="pd-highlight-text">
+                                <h4>Free cancellation for 48 hours</h4>
+                                <p>Get a full refund if you change your mind.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="pd-section">
+                    <div id="prop-desc" class="pd-description">
+                        <!-- Description content -->
+                    </div>
+                    <button class="pd-link-btn" style="padding:0; margin-top:16px;">
+                        Show more >
+                    </button>
+                </div>
+
+                <!-- Amenities -->
+                <div class="pd-section">
+                    <h3>What this place offers</h3>
+                    <div id="prop-amenities" class="pd-amenities-grid" style="margin-top: 24px;">
+                        <!-- Amenities Injected -->
+                    </div>
+                    <button class="btn btn-outline" style="margin-top: 32px;">Show all amenities</button>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN (Sticky Booking) -->
+            <div class="pd-right-col">
+                <div class="booking-card-sticky">
+                    <div class="bc-header">
+                        <div>
+                            <span id="price-per-night" class="bc-price">£...</span>
+                            <span class="bc-night">night</span>
+                        </div>
+                        <div class="bc-reviews">
+                            ★ 4.9 · <u>124 reviews</u>
+                        </div>
+                    </div>
+
+                    <div class="bc-form">
+                        <div class="bc-dates">
+                            <div class="bc-date-input">
+                                <label class="bc-label">CHECK-IN</label>
+                                <input type="date" id="checkin" class="bc-input">
+                            </div>
+                            <div class="bc-date-input">
+                                <label class="bc-label">CHECKOUT</label>
+                                <input type="date" id="checkout" class="bc-input">
+                            </div>
+                        </div>
+                        <div class="bc-guests">
+                            <label class="bc-label">GUESTS</label>
+                            <input type="number" value="1" min="1" class="bc-input" style="background:transparent;">
+                        </div>
+                    </div>
+
+                    <button class="btn-reserve">Reserve</button>
+                    <p style="text-align:center; font-size:14px; margin-bottom:24px; color:var(--text-light);">You won't
+                        be charged yet</p>
+
+                    <!-- Calc Breakdown (Hidden initially) -->
+                    <div id="calc-details" style="display:none;">
+                        <div class="bc-charge-row">
+                            <span class="underline" id="calc-nights">£... x 5 nights</span>
+                            <span id="calc-total-nights">£...</span>
+                        </div>
+                        <div class="bc-charge-row">
+                            <span class="underline">Cleaning fee</span>
+                            <span id="calc-cleaning">£50</span>
+                        </div>
+                        <div class="bc-charge-row">
+                            <span class="underline">Service fee</span>
+                            <span id="calc-service">£...</span>
+                        </div>
+                        <div class="bc-charge-row total">
+                            <span>Total before taxes</span>
+                            <span id="grand-total">£...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4. MAP SECTION (Full Width) -->
+        <div class="pd-section no-border">
+            <h3>Where you’ll be</h3>
+            <p id="pd-location-text" style="margin-bottom:24px;">Canary Wharf, London, United Kingdom</p>
+            <div class="pd-map-container">
+                <iframe id="prop-map-frame" width="100%" height="100%" style="border:0;" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <!-- 5. HOST INFO & REVIEWS (Optional placeholders for now) -->
+        <div class="pd-section">
+            <div class="pd-host-row">
+                <div class="pd-host-info">
+                    <h3>Hosted by Zen Team</h3>
+                    <p>Joined in May 2018</p>
+                    <div style="margin-top:16px;">
+                        <span>★ 124 Reviews</span> · <span>☑ Identity verified</span> · <span>🏆 Superhost</span>
+                    </div>
+                    <div style="margin-top: 24px;">
+                        <p>Response rate: 100%</p>
+                        <p>Response time: within an hour</p>
+                    </div>
+                    <button class="btn btn-outline" style="margin-top: 24px;">Contact Host</button>
+                </div>
+                <img src="assets/zenlogo.jpg" alt="Host" class="pd-host-avatar" style="width:120px; height:120px;">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo-link">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartments" class="footer-logo">
+                    </a>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#">Help Centre</a></li>
+                            <li><a href="#">AirCover</a></li>
+                            <li><a href="#">Anti-discrimination</a></li>
+                            <li><a href="#">Disability support</a></li>
+                            <li><a href="#">Cancellation options</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="footer-col">
+                    <h3>Hosting</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#">Zen your home</a></li>
+                            <li><a href="#">AirCover for Hosts</a></li>
+                            <li><a href="#">Hosting resources</a></li>
+                            <li><a href="#">Community forum</a></li>
+                            <li><a href="#">Hosting responsibly</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="footer-col">
+                    <h3>Zen Apartments</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#">Newsroom</a></li>
+                            <li><a href="#">New features</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Investors</a></li>
+                            <li><a href="#">Gift cards</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    &copy; 2024 Zen Apartments UK.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/property-detail.js"></script>
+    <script src="js/mobile-fixes.js"></script>
+
+</body>
+
+</html>

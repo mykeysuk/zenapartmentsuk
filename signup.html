@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Zen Apartment</title>
+    <meta name="description" content="Create a Zen Apartment account to unlock exclusive features.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-container"
+            style="display: flex; justify-content: center; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartment" style="max-height: 50px;">
+            </a>
+        </div>
+    </header>
+
+    <div class="auth-page-container">
+        <div class="auth-card">
+            <h2 class="text-center" style="margin-bottom: 20px;">Create Account</h2>
+            <p class="text-center" style="color: #666; margin-bottom: 30px;">Join our premium community</p>
+
+            <!-- Loader & Success Message -->
+            <div id="signupLoader" style="display: none; text-align: center; margin-bottom: 20px;">
+                <div class="spinner" style="
+                    border: 4px solid #f3f3f3; 
+                    border-top: 4px solid var(--primary-color, #1a1a1a); 
+                    border-radius: 50%; 
+                    width: 30px; 
+                    height: 30px; 
+                    animation: spin 1s linear infinite; 
+                    margin: 0 auto 10px;"></div>
+                <p>Creating your account, please wait...</p>
+            </div>
+
+            <div id="signupSuccess" style="display: none; text-align: center; margin-bottom: 20px; color: #28a745;">
+                <p><strong>Success!</strong> Your account has been created.</p>
+                <p>Redirecting to login...</p>
+            </div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a password (min 6 chars)"
+                        minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" required placeholder="Confirm your password">
+                </div>
+
+                <div id="auth-error" class="error-message"
+                    style="display: none; color: #dc3545; margin-bottom: 15px; font-size: 0.9rem;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+            </form>
+
+            <div class="auth-footer text-center" style="margin-top: 20px;">
+                <p>Already have an account? <a href="login.html" class="auth-link">Login</a></p>
+                <p style="margin-top: 15px;"><a href="index.html" class="auth-link-sm">&larr; Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

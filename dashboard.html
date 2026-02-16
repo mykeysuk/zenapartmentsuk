@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Zen Apartment</title>
+    <meta name="description" content="Manage your saved properties and account details.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/data.js"></script> <!-- Need properties data -->
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartment">
+            </a>
+            <nav class="nav-links">
+                <ul style="display: flex; gap: 30px; align-items: center;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties-selling.html">Selling</a></li>
+                    <li><a href="properties-renting.html">Renting</a></li>
+                    <li><a href="properties-short-stay.html">Short-Stay</a></li>
+                    <li><a href="#blogs">Blogs</a></li>
+                    <li id="loginBtn"><a href="login.html" class="nav-btn-highlight">Login</a></li>
+                    <li id="accountBtn" style="display: none;"><a href="dashboard.html" class="nav-btn-highlight">My
+                            Account</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="hamburger" style="display: none; cursor: pointer;">
+                    <span>&#9776;</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="container"
+        style="margin-top: calc(var(--header-height) + 40px); padding-bottom: 80px; min-height: 60vh;">
+
+        <!-- Welcome Card -->
+        <div class="dashboard-card">
+            <div>
+                <h1 class="dashboard-title">My Account</h1>
+                <p id="user-greeting" class="dashboard-greeting">Welcome back.</p>
+            </div>
+            <button id="logout-btn" class="btn btn-outline"
+                style="border-color: var(--error-color); color: var(--error-color);"
+                onclick="logoutUser()">Logout</button>
+        </div>
+
+        <div class="dashboard-tabs"
+            style="display: flex; gap: 20px; border-bottom: 2px solid #eee; margin-bottom: 30px;">
+            <h2 class="section-title" style="font-size: 1.5rem; text-align: left; margin-bottom: 0;">Your Favorites</h2>
+        </div>
+
+
+        <!-- Updated Favorites Layout -->
+        <div id="favoritesLoader" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your saved properties...</p>
+        </div>
+
+        <div id="favoritesContainer" class="property-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;">
+            <!-- Content injected here -->
+        </div>
+
+
+    </div>
+
+    <!-- Footer (SEO Optimized) -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Bio -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo-link">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" class="footer-logo">
+                    </a>
+                    <p class="footer-bio">
+                        Zen Apartments is London's premier luxury rental agency, specializing in high-specification
+                        riverfront properties in Canary Wharf and Central London. Trusted by professionals and
+                        international tenants for exceptional service, verified listings, and seamless relocation
+                        support.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+                        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+                        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="properties-renting.html">Rent an Apartment</a></li>
+                            <li><a href="properties-selling.html">Buy Property</a></li>
+                            <li><a href="properties-short-stay.html">Short-Stay</a></li>
+                            <li><a href="faq.html">Tenant FAQ</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Prime Locations (SEO) -->
+                <div class="footer-col">
+                    <h3>Popular Locations</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html?search=canary-wharf">Canary Wharf Apartments</a></li>
+                            <li><a href="index.html?search=central-london">Rentals in Central London</a></li>
+                            <li><a href="index.html?search=pan-peninsula">Pan Peninsula Rentals</a></li>
+                            <li><a href="index.html?search=south-quay">South Quay Plaza Homes</a></li>
+                            <li><a href="properties-short-stay.html">Corporate Housing London</a></li>
+                            <li><a href="index.html?search=student">Student Accommodation</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Contact & Legal -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <address class="footer-contact">
+                        <p>
+                            <strong>Zen Apartments UK</strong><br>
+                            Discovery Dock East,<br>
+                            South Quay Square,<br>
+                            London, E14 9RZ
+                        </p>
+                        <p class="contact-item">
+                            <span>&#128222;</span> <a href="tel:+919389449356">+91 9389449356</a>
+                        </p>
+                        <p class="contact-item">
+                            <span>&#9993;</span> <a href="mailto:mykeysuk@gmail.com">mykeysuk@gmail.com</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Footer Bottom: Legal & Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-legal-links">
+                    <a href="legal-hub.html">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Terms & Conditions</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Cookie Policy</a>
+                    <span class="separator">|</span>
+                    <a href="admin.html" rel="nofollow">Admin Login</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2024 Zen Apartments UK. All rights reserved. Registered in England & Wales.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main scripts must be loaded last -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        // ===============================
+        // BULLETPROOF FAVORITES LOADING
+        // ===============================
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById("favoritesLoader");
+            const container = document.getElementById("favoritesContainer");
+
+            // HARD GUARD
+            if (!loader || !container) {
+                console.error("Favorites DOM not found");
+                return;
+            }
+
+            // FAIL-SAFE: Loader auto-hide after 5 seconds
+            setTimeout(() => {
+                if (loader.style.display !== "none") {
+                    console.warn("Fail-safe loader hide triggered");
+                    loader.style.display = "none";
+                    if (container.innerHTML === "") {
+                        container.innerHTML = "<p>Unable to load favorites (Timeout).</p>";
+                    }
+                }
+            }, 5000);
+
+            if (typeof firebase === 'undefined') {
+                console.error("Firebase not loaded");
+                container.innerHTML = "<p>System Error: Firebase missing.</p>";
+                loader.style.display = "none";
+                return;
+            }
+
+            firebase.auth().onAuthStateChanged(async (user) => {
+                console.log("Auth state fired:", user);
+
+                if (!user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                try {
+                    const doc = await firebase.firestore()
+                        .collection("users")
+                        .doc(user.uid)
+                        .get();
+
+                    // Requirement D: Show "Hi, {UserName}"
+                    let userName = "User";
+                    if (doc.exists && doc.data().name) {
+                        userName = doc.data().name;
+                    } else if (user.displayName) {
+                        userName = user.displayName;
+                    }
+
+                    const greetingEl = document.getElementById("user-greeting");
+                    if (greetingEl) greetingEl.innerText = `Hi, ${userName}`;
+
+                    loader.style.display = "none";
+                    container.innerHTML = "";
+
+                    if (!doc.exists || !doc.data().favorites || doc.data().favorites.length === 0) {
+                        container.innerHTML = "<p>No saved properties yet ❤️</p>";
+                        return;
+                    }
+
+                    // Render Basic List (Direct from Firestore Data)
+                    // This bypasses data.js dependency to ensure stability
+                    // Render Property Cards using shared main.js logic
+                    const allProps = window.allProperties || properties || [];
+                    const favIds = doc.data().favorites;
+
+                    // Filter properties that are in favorites (handling string/number types)
+                    const validFavs = allProps.filter(p => {
+                        return favIds.some(id => String(id) === String(p.id));
+                    });
+
+                    if (validFavs.length === 0) {
+                        // IDs exist in user doc but no matching property data found (stale IDs?)
+                        container.innerHTML = "<p>Saved properties not found in current listings.</p>";
+                    } else {
+                        container.innerHTML = validFavs.map(prop => createPropertyCard(prop)).join('');
+
+                        // Force hearts to be active since these are favorites
+                        container.querySelectorAll('.heart-btn').forEach(btn => btn.classList.add('active'));
+                    }
+
+                } catch (error) {
+                    console.error("Favorites load failed:", error);
+                    loader.style.display = "none";
+                    container.innerHTML = "<p>Error loading favorites.</p>";
+                }
+            });
+        });
+
+        // ===============================
+        // REMOVE FROM FAVORITES (SAFE)
+        // ===============================
+        // ===============================
+        // DASHBOARD SPECIFIC HEART HANDLER
+        // ===============================
+        // Override global handler to remove card from view when un-hearted
+        const originalHandleHeartClick = window.handleHeartClick;
+        window.handleHeartClick = async function (id, btn) {
+            // Call original logic from main.js
+            if (originalHandleHeartClick) {
+                await originalHandleHeartClick(id, btn);
+            }
+
+            // If the heart is now empty (inactive), remove the card from this list
+            if (!btn.classList.contains('active')) {
+                const card = document.getElementById(`prop-${id}`);
+                if (card) {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.remove();
+                        // Check if empty
+                        const container = document.getElementById("favoritesContainer");
+                        if (container && container.children.length === 0) {
+                            container.innerHTML = "<p>No saved properties yet ❤️</p>";
+                        }
+                    }, 300); // smooth fade out
+                }
+            }
+        };
+
+
+    </script>
+</body>
+
+</html>

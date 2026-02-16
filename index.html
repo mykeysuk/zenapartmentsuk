@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Apartments | Premium Short Stay Rentals in London</title>
+    <meta name="description"
+        content="Zen Apartments offers premium short stay apartments in London. Luxury vacations, business trips, and family stays in Canary Wharf & Central London.">
+    <link rel="canonical" href="https://zenapartments.uk/index.html" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zenapartments.uk/" />
+    <meta property="og:title" content="Zen Apartments | Short Stay Rentals & Luxury Holidays London" />
+    <meta property="og:description"
+        content="Book premium short-term stays for vacations, business trips and family stays in London's best locations." />
+    <meta property="og:image" content="https://zenapartments.uk/assets/zenlogo.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://zenapartments.uk/" />
+    <meta property="twitter:title" content="Zen Apartments | Short Stay Rentals London" />
+    <meta property="twitter:description"
+        content="Book premium short-term stays for vacations, business trips and family stays in London." />
+    <meta property="twitter:image" content="https://zenapartments.uk/assets/zenlogo.jpg" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search-filter.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <meta name="google-site-verification" content="WWs4lS33zwiV9yRuatDbWUAmnQfdoourgY2wVX0MSjI" />
+
+    <!-- Organization & Website Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Zen Apartments UK",
+      "image": "https://zenapartments.uk/assets/zenlogo.jpg",
+      "url": "https://zenapartments.uk",
+      "telephone": "+919389449356",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Discovery Dock East, South Quay Square",
+        "addressLocality": "London",
+        "addressRegion": "London",
+        "postalCode": "E14 9RZ",
+        "addressCountry": "UK"
+      },
+      "priceRange": "$$$",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.facebook.com/zenapartments",
+        "https://www.instagram.com/zenapartments", 
+        "https://www.linkedin.com/company/zenapartments"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Zen Apartments UK",
+      "url": "https://zenapartments.uk",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://zenapartments.uk/index.html?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="Zen Apartments Home">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" width="150" height="50">
+            </a>
+
+            <nav class="nav-links">
+                <ul style="display: flex; gap: 30px; align-items: center;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties-short-stay.html">Short Stay</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#blog">Blogs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+
+                    <li id="loginBtn"><a href="login.html" class="nav-btn-highlight">Login</a></li>
+                    <li id="accountBtn" style="display: none;"><a href="dashboard.html" class="nav-btn-highlight">My
+                            Account</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://wa.me/919389449356" target="_blank" class="btn btn-secondary whatsapp-btn">
+                    Enquire on WhatsApp
+                </a>
+                <div class="hamburger" style="display: none; cursor: pointer;">
+                    <span>&#9776;</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <h1 class="visually-hidden"
+            style="position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+            Find Your Perfect Short Stay - Zen Apartments</h1>
+        <div class="slider-container">
+            <!-- Slides injected via JS -->
+            <div class="slider-wrapper"></div>
+            <div class="slider-controls">
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Intro (SEO Optimised) -->
+    <section class="section intro-section">
+        <div class="container text-center">
+            <h2 class="section-title">Find Your Perfect Short Stay</h2>
+            <div id="about-text-container" class="about-text-container">
+                <p style="margin-bottom: 20px; font-size: 1.2rem;">
+                    Book premium short-term stays for vacations, business trips and family stays.
+                </p>
+                <p style="color: #666;">
+                    Experience the comfort of home with the luxury of a hotel. Our curated apartments in Canary Wharf
+                    and Central London offer breathtaking views, 24/7 security, and fully managed services.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section highlights-section" style="background-color: #fff;">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card text-center">
+                    <div class="icon" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                        &#127961;</div>
+                    <h3>Prime Locations</h3>
+                    <p>Stay in the heart of London's financial and cultural hubs.</p>
+                </div>
+                <div class="highlight-card text-center">
+                    <div class="icon" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                        &#127754;</div>
+                    <h3>River & City Views</h3>
+                    <p>Breathtaking panoramas of the Thames and the iconic skyline.</p>
+                </div>
+                <div class="highlight-card text-center">
+                    <div class="icon" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                        &#128273;</div>
+                    <h3>Concierge Services</h3>
+                    <p>From housekeeping to local tips, we're here to help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Search Section (Airbnb Style) -->
+    <section class="shortlets-search-section" id="short-stay-wrapper">
+        <div class="container">
+            <div class="filter-wrapper">
+
+                <!-- 1. WHERE -->
+                <div class="filter-segment" id="seg-where" onclick="togglePopup('where')">
+                    <div class="segment-content">
+                        <label class="segment-label">Where</label>
+                        <input type="text" id="input-where" class="segment-input" placeholder="Search destinations"
+                            autocomplete="off">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box where-popup" id="popup-where" onclick="event.stopPropagation()">
+                        <div style="padding: 0 24px 10px; font-size:12px; font-weight:700; color:#717171;">SUGGESTED
+                            DESTINATIONS</div>
+                        <div class="location-list">
+                            <div class="location-option" onclick="selectLocation('London')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">London, UK</div>
+                                </div>
+                            </div>
+                            <div class="location-option" onclick="selectLocation('Canary Wharf')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">Canary Wharf</div>
+                                </div>
+                            </div>
+                            <div class="location-option" onclick="selectLocation('Manchester')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">Manchester</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 2. WHEN -->
+                <div class="filter-segment" id="seg-when" onclick="togglePopup('when')">
+                    <div class="segment-content">
+                        <label class="segment-label">Check-in / Check-out</label>
+                        <input type="text" id="input-dates" class="segment-input" placeholder="Add dates" readonly
+                            style="cursor: pointer;">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box when-popup" id="popup-when" onclick="event.stopPropagation()">
+                        <div class="conf-tabs">
+                            <button class="conf-tab active">Dates</button>
+                            <button class="conf-tab">Months</button>
+                            <button class="conf-tab">Flexible</button>
+                        </div>
+                        <div class="calendar-wrapper" id="calendar-container">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="flexibility-options">
+                            <div class="flex-pill selected" onclick="setFlex(0, this)">Exact dates</div>
+                            <div class="flex-pill" onclick="setFlex(1, this)">± 1 day</div>
+                            <div class="flex-pill" onclick="setFlex(2, this)">± 2 days</div>
+                            <div class="flex-pill" onclick="setFlex(7, this)">± 7 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 3. WHO -->
+                <div class="filter-segment" id="seg-who" onclick="togglePopup('who')">
+                    <div class="segment-content">
+                        <label class="segment-label">Who</label>
+                        <input type="text" id="input-guests" class="segment-input" placeholder="Add guests" readonly
+                            value="1 Guest" style="cursor: pointer;">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box who-popup" id="popup-who" onclick="event.stopPropagation()">
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Adults</div>
+                                <div style="font-size:13px; color:#717171;">Ages 13 or above</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('adults', -1)" id="btn-adults-minus"
+                                    disabled>-</button>
+                                <span id="val-adults" style="width:20px; text-align:center;">1</span>
+                                <button class="qty-btn" onclick="updateGuest('adults', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Children</div>
+                                <div style="font-size:13px; color:#717171;">Ages 2–12</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('children', -1)" id="btn-children-minus"
+                                    disabled>-</button>
+                                <span id="val-children" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('children', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Infants</div>
+                                <div style="font-size:13px; color:#717171;">Under 2</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('infants', -1)" id="btn-infants-minus"
+                                    disabled>-</button>
+                                <span id="val-infants" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('infants', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Pets</div>
+                                <div style="font-size:13px; color:#717171;">Bringing a service animal?</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('pets', -1)" id="btn-pets-minus"
+                                    disabled>-</button>
+                                <span id="val-pets" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('pets', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Button -->
+                <div class="search-btn-container">
+                    <button class="search-circle-btn" onclick="performFinalSearch()">
+                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                            role="presentation" focusable="false"
+                            style="display: block; fill: none; stroke: currentcolor; stroke-width: 4;">
+                            <g fill="none">
+                                <path
+                                    d="m13 24c6.0751322 0 11-4.9248678 11-11 0-6.07513225-4.9248678-11-11-11-6.07513225 0-11 4.92486775-11 11 0 6.0751322 4.92486775 11 11 11zm8-3 9 9">
+                                </path>
+                            </g>
+                        </svg>
+                        <span class="search-text-expanded">Search</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties Preview -->
+    <section id="featured" class="section featured-section">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h2 class="section-title" style="margin-bottom: 5px;">Featured Stays</h2>
+                    <p class="section-subtitle" style="margin-bottom: 0;">Handpicked homes for your next trip.
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label for="sort-by" style="font-weight: 600; font-size: 0.9rem;">Sort By:</label>
+                    <select id="sort-by" onchange="filterProperties()"
+                        style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; outline: none; cursor: pointer;">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                        <option value="beds-desc">Beds (Most)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="property-grid" class="property-grid">
+                <!-- Properties injected via JS -->
+            </div>
+
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="properties-short-stay.html" class="btn btn-outline">View All Stays</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section"
+        style="background-color: var(--primary-color); color: var(--white);">
+        <div class="container">
+            <div class="about-content" style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
+                <div class="about-text" style="flex: 1; min-width: 300px;">
+                    <h2 class="section-title" style="text-align: left; color: var(--secondary-color);">Our Story</h2>
+                    <p style="margin-bottom: 20px;">
+                        Zen Apartment is dedicated to creating memorable short-term rental experiences. We believe a
+                        stay should be more than just a place to sleep—it should be a seamless blend of comfort, luxury,
+                        and local culture.
+                    </p>
+                    <p>
+                        Specializing in high-spec apartments in Canary Wharf and Central London, we offer fully
+                        furnished, serviced apartments that serve as your perfect home away from home.
+                    </p>
+                </div>
+                <div class="about-image" style="flex: 1; min-width: 300px;">
+                    <!-- Placeholder for team or office image -->
+                    <div class="experience-box">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartment Experience in London Real Estate"
+                            class="experience-logo" loading="lazy" width="200" height="200">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="section facilities-section">
+        <div class="container">
+            <h2 class="section-title">Amenities & Facilities</h2>
+            <div class="facilities-grid">
+                <div class="facility-item">
+                    <span style="display: block; font-size: 2rem; margin-bottom: 10px;">&#128110;</span>
+                    <h4>24/7 Security</h4>
+                </div>
+                <div class="facility-item">
+                    <span style="display: block; font-size: 2rem; margin-bottom: 10px;">&#128640;</span>
+                    <h4>High-Speed Wi-Fi</h4>
+                </div>
+                <div class="facility-item">
+                    <span style="display: block; font-size: 2rem; margin-bottom: 10px;">&#129529;</span>
+                    <h4>Housekeeping</h4>
+                </div>
+                <div class="facility-item">
+                    <span style="display: block; font-size: 2rem; margin-bottom: 10px;">&#127947;</span>
+                    <h4>Fitness Centre</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Trust Badges -->
+    <section class="section trust-section" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="trust-grid">
+                <div style="padding: 20px;">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 15px;">🛡️</span>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Verified Stays</h3>
+                    <p style="color: #666;">Every apartment is inspected for quality and comfort.</p>
+                </div>
+                <div style="padding: 20px;">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 15px;">🤝</span>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Super Hosts</h3>
+                    <p style="color: #666;">Dedicated support to make your stay perfect.</p>
+                </div>
+                <div style="padding: 20px;">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 15px;">💰</span>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Best Price Guarantee</h3>
+                    <p style="color: #666;">Direct booking offers the best rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs -->
+    <section id="blog" class="section blog-section" style="background-color: #f4f4f4;">
+        <div class="container">
+            <h2 class="section-title">Travel Tips & Updates</h2>
+            <div id="blog-grid" class="blog-grid">
+                <!-- Blog posts injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section" style="padding-bottom: 0;">
+        <div class="container">
+            <h2 class="section-title">Guest Reviews</h2>
+            <div class="testimonials-grid">
+                <!-- Review 1 -->
+                <div
+                    style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                    <div style="color: #ffd700; font-size: 1.2rem; margin-bottom: 15px;">★★★★★</div>
+                    <p style="margin-bottom: 20px; font-style: italic; color: #555;">"The apartment was stunning and
+                        spotless. Perfect location for our family trip to London!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 40px; height: 40px; background: #ddd; border-radius: 50%;"></div>
+                        <div>
+                            <strong>Sarah Jenkins</strong><br>
+                            <span style="font-size: 0.8rem; color: #888;">London Trip</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div
+                    style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                    <div style="color: #ffd700; font-size: 1.2rem; margin-bottom: 15px;">★★★★★</div>
+                    <p style="margin-bottom: 20px; font-style: italic; color: #555;">"Seamless check-in and excellent
+                        amenities. Highly recommended for business travelers."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 40px; height: 40px; background: #ddd; border-radius: 50%;"></div>
+                        <div>
+                            <strong>Michael Chen</strong><br>
+                            <span style="font-size: 0.8rem; color: #888;">Business Trip</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="contact-wrapper" style="display: flex; flex-wrap: wrap; gap: 50px;">
+                <div class="contact-info" style="flex: 1; min-width: 300px;">
+                    <h2 class="section-title" style="text-align: left;">Contact Us</h2>
+                    <p style="margin-bottom: 20px;">Have questions about your stay? Get in touch with us.</p>
+
+                    <div style="margin-bottom: 15px;">
+                        <strong>Address:</strong><br>
+                        Discovery Dock East, South Quay Square, Canary Wharf,<br>London, E14 9RZ
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Email:</strong><br>
+                        mykeysuk@gmail.com
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>Phone:</strong><br>
+                        +91 9389449356
+                    </div>
+
+                    <a href="https://wa.me/919389449356" class="btn btn-secondary" style="margin-top: 10px;">Chat on
+                        WhatsApp</a>
+                </div>
+
+                <div class="contact-form-container"
+                    style="flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 4px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <form id="enquiry-form">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Name</label>
+                            <input type="text" name="name" required
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Email</label>
+                            <input type="email" name="email" required
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Phone</label>
+                            <input type="text" name="phone" style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Message</label>
+                            <textarea name="message" rows="4"
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (SEO Optimized) -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Bio -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo-link" aria-label="Zen Apartments Home">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" class="footer-logo"
+                            loading="lazy" width="120" height="40">
+                    </a>
+                    <p class="footer-bio">
+                        Zen Apartments is London's premier short stay specialist, offering high-quality serviced
+                        apartments in Canary Wharf and Central London.
+                        <strong>Members of The Property Ombudsman & TDS Protected.</strong>
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+                        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+                        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="properties-short-stay.html">Short Stays</a></li>
+                            <li><a href="faq.html">Guest FAQ</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Prime Locations (SEO) -->
+                <div class="footer-col">
+                    <h3>Popular Locations</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html?search=canary-wharf">Canary Wharf Stays</a></li>
+                            <li><a href="index.html?search=central-london">City of London</a></li>
+                            <li><a href="index.html?search=pan-peninsula">Pan Peninsula</a></li>
+                            <li><a href="index.html?search=south-quay">South Quay Plaza</a></li>
+                            <li><a href="properties-short-stay.html">Corporate Housing</a></li>
+                            <li><a href="index.html?search=student">Student Lets</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Contact & Legal -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <address class="footer-contact">
+                        <p>
+                            <strong>Zen Apartments UK</strong><br>
+                            Discovery Dock East,<br>
+                            South Quay Square,<br>
+                            London, E14 9RZ
+                        </p>
+                        <p class="contact-item">
+                            <span>&#128222;</span> <a href="tel:+919389449356">+91 9389449356</a>
+                        </p>
+                        <p class="contact-item">
+                            <span>&#9993;</span> <a href="mailto:mykeysuk@gmail.com">mykeysuk@gmail.com</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Footer Bottom: Legal & Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-legal-links">
+                    <a href="legal-hub.html">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Terms & Conditions</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Cookie Policy</a>
+                    <span class="separator">|</span>
+                    <a href="admin.html" rel="nofollow">Admin Login</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2024 Zen Apartments UK. All rights reserved. Registered in England & Wales.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("zZZs_wqILWeUkUZmN");
+        })();
+    </script>
+    <!-- AI Chatbot UI -->
+    <div id="ai-chatbot"
+        style="position: fixed; bottom: 100px; right: 30px; z-index: 9998; font-family: 'Inter', sans-serif;">
+        <div id="ai-bubble" onclick="toggleChat()"
+            style="background: var(--primary-color); color: white; padding: 10px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; transition: all 0.3s;">
+            <span>🤖</span>
+            <span style="font-size: 0.9rem; font-weight: 600;">Zen AI Help</span>
+        </div>
+
+        <div id="ai-window"
+            style="display: none; position: absolute; bottom: 60px; right: 0; width: 300px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid #eee; overflow: hidden; animation: slideUp 0.3s ease;">
+            <div
+                style="background: var(--primary-color); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="margin: 0; font-size: 1rem;">Zen Assistant</h4>
+                <span onclick="toggleChat()" style="cursor: pointer;">&times;</span>
+            </div>
+            <div class="chat-body" style="padding: 15px; height: 300px; overflow-y: auto; background: #f9f9f9;">
+                <div class="bot-msg"
+                    style="background: white; padding: 10px; border-radius: 8px; border-top-left-radius: 0; margin-bottom: 10px; font-size: 0.9rem; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    Hi! I can help you find your perfect stay. What are you looking for?
+                </div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="aiReply('rent')"
+                        style="margin-bottom: 5px; font-size: 0.8rem; padding: 5px 10px;">Looking for a
+                        Stay</button><br>
+                </div>
+            </div>
+            <div style="padding: 10px; border-top: 1px solid #eee; text-align: center; font-size: 0.8rem; color: #999;">
+                Powered by Zen AI
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const win = document.getElementById('ai-window');
+            win.style.display = win.style.display === 'none' ? 'block' : 'none';
+        }
+        function aiReply(type) {
+            const body = document.querySelector('.chat-body');
+            let txt = '';
+            // For now, only short stay relevance
+            if (type === 'rent') txt = "Great! Check out our 'Short Stay' section for the latest listings.";
+
+            body.innerHTML += `<div style="text-align:right; margin: 10px 0;"><div style="display:inline-block; background: var(--secondary-color); color: white; padding: 8px 12px; border-radius: 8px; border-bottom-right-radius: 0; font-size: 0.9rem;">${type === 'rent' ? 'Find Stays' : 'Help'}</div></div>`;
+
+            setTimeout(() => {
+                body.innerHTML += `<div class="bot-msg" style="background: white; padding: 10px; border-radius: 8px; border-top-left-radius: 0; margin-bottom: 10px; font-size: 0.9rem; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.05); animation: fadeIn 0.3s;">${txt} <br><a href="properties-short-stay.html" style="color: var(--secondary-color); text-decoration: underline;">View Stays</a></div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 600);
+        }
+    </script>
+
+    <script src="js/data.js"></script>
+    <script src="js/lead-gen.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search-filter.js"></script>
+    <script src="js/mobile-fixes.js"></script>
+</body>
+
+</html>

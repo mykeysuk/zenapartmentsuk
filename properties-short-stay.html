@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Apartment – Short Stay Rentals</title>
+    <meta name="description"
+        content="Book premium short stay apartments for vacations, business trips & family stays in London.">
+    <link rel="canonical" href="https://zenapartments.uk/properties-short-stay.html" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zenapartments.uk/properties-short-stay.html" />
+    <meta property="og:title" content="Zen Apartment – Short Stay Rentals" />
+    <meta property="og:description"
+        content="Book premium short stay apartments for vacations, business trips & family stays in London." />
+    <meta property="og:image" content="https://zenapartments.uk/assets/zenlogo.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://zenapartments.uk/properties-short-stay.html" />
+    <meta property="twitter:title" content="Short-Stay Serviced Apartments in Canary Wharf London | Zen Apartments" />
+    <meta property="twitter:description"
+        content="Flexible short-stay properties and serviced apartments in London. Perfect for corporate stays and relocations. All matching your schedule." />
+    <meta property="twitter:image" content="https://zenapartments.uk/assets/zenlogo.jpg" />
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://zenapartments.uk/index.html"
+      },{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Short-Stay",
+        "item": "https://zenapartments.uk/properties-short-stay.html"
+      }]
+    }
+    </script>
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        /* Airbnb-Style Filter - Complete Implementation */
+        :root {
+            --primary: #ff385c;
+            --brand-color: #d4af37;
+            --brand-dark: #b89628;
+            --text-main: #222222;
+            --text-light: #717171;
+            --bg-light: #f7f7f7;
+            --border-color: #dddddd;
+        }
+
+        .shortlets-search-section {
+            position: relative;
+            z-index: 100;
+            margin-top: -40px;
+            padding-bottom: 20px;
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
+        }
+
+        .filter-wrapper {
+            background: #ffffff;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+            max-width: 850px;
+            margin: 0 auto;
+            border: 1px solid #e1e1e1;
+            position: relative;
+            height: 66px;
+        }
+
+        /* Filter Segments */
+        .filter-segment {
+            flex: 1;
+            position: relative;
+            height: 100%;
+            cursor: pointer;
+            border-radius: 32px;
+            transition: background 0.2s;
+        }
+
+        .filter-segment:hover {
+            background: #ebebeb;
+            z-index: 1;
+        }
+
+        .filter-segment.active {
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .segment-content {
+            padding: 14px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .segment-label {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .segment-input {
+            font-size: 14px;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 0;
+            font-weight: 400;
+        }
+
+        .segment-input::placeholder {
+            color: var(--text-light);
+        }
+
+        .segment-input:focus {
+            outline: none;
+        }
+
+        /* Divider */
+        .divider {
+            width: 1px;
+            height: 32px;
+            background-color: var(--border-color);
+            flex: 0 0 1px;
+        }
+
+        /* Hide divider when adjacent is hovered/active */
+        .filter-segment:hover+.divider,
+        .filter-segment.active+.divider,
+        .divider.hidden {
+            opacity: 0;
+        }
+
+        /* Search Button */
+        .search-btn-container {
+            padding: 0 9px;
+            flex: 0 0 auto;
+        }
+
+        .search-circle-btn {
+            background: var(--brand-color);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-circle-btn:hover {
+            background: var(--brand-dark);
+            transform: scale(1.05);
+        }
+
+        .search-circle-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 3;
+        }
+
+        .search-text-expanded {
+            display: none;
+            margin-left: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* POPUPS (Common) */
+        .popup-box {
+            position: absolute;
+            top: 75px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            display: none;
+            z-index: 200;
+            border: 1px solid #f0f0f0;
+            animation: fadeIn 0.15s ease-out;
+            cursor: default;
+        }
+
+        .popup-box.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* WHERE Popup (Suggestions) */
+        .where-popup {
+            left: 0;
+            width: 350px;
+            padding: 24px 0;
+        }
+
+        .location-option {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .location-option:hover {
+            background: #f7f7f7;
+        }
+
+        .loc-icon {
+            background: #f1f1f1;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        /* WHEN Popup (Calendar) */
+        .when-popup {
+            left: 50%;
+            transform: translateX(-50%);
+            width: 660px;
+            /* Two months width approx */
+            padding: 30px;
+        }
+
+        .conf-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: #ebebeb;
+            padding: 4px;
+            border-radius: 100px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .conf-tab {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+        }
+
+        .conf-tab.active {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-wrapper {
+            display: flex;
+            gap: 40px;
+        }
+
+        .calendar-month {
+            flex: 1;
+        }
+
+        .month-header {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 15px;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            text-align: center;
+        }
+
+        .day-name {
+            font-size: 12px;
+            color: #717171;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .day-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.1s;
+            color: var(--text-main);
+            border: 1px solid transparent;
+        }
+
+        .day-btn:hover {
+            border-color: var(--text-main);
+        }
+
+        .day-btn.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .day-btn.selected {
+            background: var(--text-main);
+            color: white;
+        }
+
+        .day-btn.in-range {
+            background: #f7f7f7;
+            border-radius: 0;
+        }
+
+        /* Round edges for range start/end */
+        .day-btn.selected.range-start {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .day-btn.selected.range-end {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .flexibility-options {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+            border-top: 1px solid #ebebeb;
+            padding-top: 20px;
+        }
+
+        .flex-pill {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .flex-pill.selected {
+            border-color: var(--text-main);
+            background: #f7f7f7;
+            font-weight: 700;
+            border-width: 2px;
+            padding: 7px 15px;
+            /* Adjust for border width */
+        }
+
+        /* WHO Popup */
+        .who-popup {
+            right: 0;
+            width: 350px;
+        }
+
+        .guest-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .guest-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .guest-row:first-child {
+            padding-top: 0;
+        }
+
+        .counter-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #b0b0b0;
+            background: white;
+            color: #717171;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover:not(:disabled) {
+            border-color: var(--text-main);
+            color: var(--text-main);
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+            border-color: #eee;
+        }
+
+        @media (max-width: 768px) {
+            .shortlets-search-section {
+                padding: 15px;
+                background: #fff;
+                margin-top: 0;
+            }
+
+            .filter-wrapper {
+                flex-direction: column;
+                height: auto;
+                border: none;
+                box-shadow: none;
+                background: transparent;
+                gap: 12px;
+                border-radius: 0;
+            }
+
+            .filter-segment {
+                width: 100%;
+                background: #f7f7f7;
+                border: 1px solid #e0e0e0;
+                border-radius: 12px;
+                height: 66px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            }
+
+            .divider {
+                display: none;
+            }
+
+            .search-btn-container {
+                width: 100%;
+                margin-top: 10px;
+                padding: 0;
+            }
+
+            .search-circle-btn {
+                width: 100%;
+                border-radius: 8px;
+                height: 48px;
+            }
+
+            .search-text-expanded {
+                display: inline-block;
+                color: white;
+            }
+
+            .popup-box {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                transform: none;
+                z-index: 9999;
+                overflow-y: auto;
+                padding: 20px;
+                padding-top: 60px;
+                /* Space for close button if we added one */
+            }
+
+            .when-popup {
+                width: 100%;
+                left: 0;
+                transform: none;
+            }
+
+            .calendar-wrapper {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .shortlets-search-bar {
+                display: none;
+            }
+
+            /* Hide old if accidentally left */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="Zen Apartments Home">
+                <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" width="150" height="50">
+            </a>
+
+            <nav class="nav-links">
+                <ul style="display: flex; gap: 30px; align-items: center;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties-short-stay.html" class="active">Short Stays</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="index.html#blogs">Blogs</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+
+                    <li id="loginBtn"><a href="login.html" class="nav-btn-highlight">Login</a></li>
+                    <li id="accountBtn" style="display: none;"><a href="dashboard.html" class="nav-btn-highlight">My
+                            Account</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://wa.me/919389449356" target="_blank" class="btn btn-secondary whatsapp-btn">
+                    Enquire on WhatsApp
+                </a>
+                <div class="hamburger" style="display: none; cursor: pointer;">
+                    <span>&#9776;</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section"
+        style="height: 50vh; min-height: 400px; background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/hero1.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; margin-top: 80px;">
+        <div class="container">
+            <h1
+                style="font-size: 3rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); font-family: var(--font-heading); margin-bottom: 20px;">
+                Short-Stay & Serviced Apartments</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                Perfect for corporate stays, relocations, or holiday visits in Canary Wharf. Flexible terms and fully
+                serviced.</p>
+        </div>
+    </section>
+
+    <!-- Property Search Section (Airbnb Style) -->
+    <section class="shortlets-search-section" id="short-stay-wrapper">
+        <div class="container">
+            <div class="filter-wrapper">
+
+                <!-- 1. WHERE -->
+                <div class="filter-segment" id="seg-where" onclick="togglePopup('where')">
+                    <div class="segment-content">
+                        <label class="segment-label">Where</label>
+                        <input type="text" id="input-where" class="segment-input" placeholder="Search destinations"
+                            autocomplete="off">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box where-popup" id="popup-where" onclick="event.stopPropagation()">
+                        <div style="padding: 0 24px 10px; font-size:12px; font-weight:700; color:#717171;">SUGGESTED
+                            DESTINATIONS</div>
+                        <div class="location-list">
+                            <div class="location-option" onclick="selectLocation('London')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">London, UK</div>
+                                </div>
+                            </div>
+                            <div class="location-option" onclick="selectLocation('Canary Wharf')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">Canary Wharf</div>
+                                </div>
+                            </div>
+                            <div class="location-option" onclick="selectLocation('Manchester')">
+                                <div class="loc-icon">&#128205;</div>
+                                <div>
+                                    <div style="font-weight:600; color:#222;">Manchester</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 2. WHEN -->
+                <div class="filter-segment" id="seg-when" onclick="togglePopup('when')">
+                    <div class="segment-content">
+                        <label class="segment-label">Check-in / Check-out</label>
+                        <input type="text" id="input-dates" class="segment-input" placeholder="Add dates" readonly
+                            style="cursor: pointer;">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box when-popup" id="popup-when" onclick="event.stopPropagation()">
+                        <div class="conf-tabs">
+                            <button class="conf-tab active">Dates</button>
+                            <button class="conf-tab">Months</button>
+                            <button class="conf-tab">Flexible</button>
+                        </div>
+                        <div class="calendar-wrapper" id="calendar-container">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="flexibility-options">
+                            <div class="flex-pill selected" onclick="setFlex(0, this)">Exact dates</div>
+                            <div class="flex-pill" onclick="setFlex(1, this)">± 1 day</div>
+                            <div class="flex-pill" onclick="setFlex(2, this)">± 2 days</div>
+                            <div class="flex-pill" onclick="setFlex(7, this)">± 7 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 3. WHO -->
+                <div class="filter-segment" id="seg-who" onclick="togglePopup('who')">
+                    <div class="segment-content">
+                        <label class="segment-label">Who</label>
+                        <input type="text" id="input-guests" class="segment-input" placeholder="Add guests" readonly
+                            value="1 Guest" style="cursor: pointer;">
+                    </div>
+                    <!-- Popup -->
+                    <div class="popup-box who-popup" id="popup-who" onclick="event.stopPropagation()">
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Adults</div>
+                                <div style="font-size:13px; color:#717171;">Ages 13 or above</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('adults', -1)" id="btn-adults-minus"
+                                    disabled>-</button>
+                                <span id="val-adults" style="width:20px; text-align:center;">1</span>
+                                <button class="qty-btn" onclick="updateGuest('adults', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Children</div>
+                                <div style="font-size:13px; color:#717171;">Ages 2–12</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('children', -1)" id="btn-children-minus"
+                                    disabled>-</button>
+                                <span id="val-children" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('children', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Infants</div>
+                                <div style="font-size:13px; color:#717171;">Under 2</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('infants', -1)" id="btn-infants-minus"
+                                    disabled>-</button>
+                                <span id="val-infants" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('infants', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div>
+                                <div style="font-weight:600; color:#222;">Pets</div>
+                                <div style="font-size:13px; color:#717171;">Bringing a service animal?</div>
+                            </div>
+                            <div class="counter-box">
+                                <button class="qty-btn" onclick="updateGuest('pets', -1)" id="btn-pets-minus"
+                                    disabled>-</button>
+                                <span id="val-pets" style="width:20px; text-align:center;">0</span>
+                                <button class="qty-btn" onclick="updateGuest('pets', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Button -->
+                <div class="search-btn-container">
+                    <button class="search-circle-btn" onclick="performFinalSearch()">
+                        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                            role="presentation" focusable="false"
+                            style="display: block; fill: none; stroke: currentcolor; stroke-width: 4;">
+                            <g fill="none">
+                                <path
+                                    d="m13 24c6.0751322 0 11-4.9248678 11-11 0-6.07513225-4.9248678-11-11-11-6.07513225 0-11 4.92486775-11 11 0 6.0751322 4.92486775 11 11 11zm8-3 9 9">
+                                </path>
+                            </g>
+                        </svg>
+                        <span class="search-text-expanded">Search</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtered Grid -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Short Stay Collection</h2>
+            <div id="property-grid" class="property-grid" data-category="short-stay"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Specific Contact Form -->
+    <section id="contact" class="section contact-section" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="contact-wrapper" style="display: flex; flex-wrap: wrap; gap: 50px;">
+                <div class="contact-info" style="flex: 1; min-width: 300px;">
+                    <h2 class="section-title" style="text-align: left;">Short-Stay Availability</h2>
+                    <p style="margin-bottom: 20px;">Please inquire about dates and availability for your stay.</p>
+
+                    <div style="margin-bottom: 15px;">
+                        <strong>Address:</strong><br>
+                        123 Canada Square, Canary Wharf,<br>London, E14 5LB
+                    </div>
+                </div>
+
+                <div class="contact-form-container"
+                    style="flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 4px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <form id="enquiry-form">
+                        <!-- Hidden Category Field -->
+                        <input type="hidden" name="category" value="Short-Stay">
+
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Name</label>
+                            <input type="text" name="name" required
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Email</label>
+                            <input type="email" name="email" required
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Phone</label>
+                            <input type="text" name="phone" style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Dates (Optional)</label>
+                            <input type="text" name="dates" placeholder="e.g. 12th Aug - 20th Aug"
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px;">Message</label>
+                            <textarea name="message" rows="4"
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (SEO Optimized) -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Bio -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo-link" aria-label="Zen Apartments Home">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" class="footer-logo"
+                            loading="lazy" width="120" height="40">
+                    </a>
+                    <p class="footer-bio">
+                        Zen Apartments is London's premier luxury rental agency, specializing in high-specification
+                        riverfront properties in Canary Wharf and Central London. Trusted by professionals for verified
+                        listings.
+                        <strong>Members of The Property Ombudsman & TDS Protected.</strong>
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+                        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+                        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="properties-renting.html">Rent an Apartment</a></li>
+                            <li><a href="properties-selling.html">Buy Property</a></li>
+                            <li><a href="properties-short-stay.html">Short-Stay</a></li>
+                            <li><a href="faq.html">Tenant FAQ</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Prime Locations (SEO) -->
+                <div class="footer-col">
+                    <h3>Popular Locations</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html?search=canary-wharf">Canary Wharf Apartments</a></li>
+                            <li><a href="index.html?search=central-london">Rentals in Central London</a></li>
+                            <li><a href="index.html?search=pan-peninsula">Pan Peninsula Rentals</a></li>
+                            <li><a href="index.html?search=south-quay">South Quay Plaza Homes</a></li>
+                            <li><a href="properties-short-stay.html">Corporate Housing London</a></li>
+                            <li><a href="index.html?search=student">Student Accommodation</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Contact & Legal -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <address class="footer-contact">
+                        <p>
+                            <strong>Zen Apartments UK</strong><br>
+                            Discovery Dock East,<br>
+                            South Quay Square,<br>
+                            London, E14 9RZ
+                        </p>
+                        <p class="contact-item">
+                            <span>&#128222;</span> <a href="tel:+919389449356">+91 9389449356</a>
+                        </p>
+                        <p class="contact-item">
+                            <span>&#9993;</span> <a href="mailto:mykeysuk@gmail.com">mykeysuk@gmail.com</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Footer Bottom: Legal & Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-legal-links">
+                    <a href="legal-hub.html">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Terms & Conditions</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Cookie Policy</a>
+                    <span class="separator">|</span>
+                    <a href="admin.html" rel="nofollow">Admin Login</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2024 Zen Apartments UK. All rights reserved. Registered in England & Wales.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("zZZs_wqILWeUkUZmN");
+        })();
+    </script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // State
+        const searchState = {
+            city: '',
+            checkIn: null,
+            checkOut: null,
+            guests: {
+                adults: 1,
+                children: 0,
+                infants: 0,
+                pets: 0
+            },
+            flexibility: 0
+        };
+
+        // UI Helpers
+        function togglePopup(type) {
+            // Close others
+            ['where', 'when', 'who'].forEach(t => {
+                const el = document.getElementById(`popup-${t}`);
+                const seg = document.getElementById(`seg-${t}`);
+                if (t === type) {
+                    if (el.style.display === 'block') {
+                        el.classList.remove('show');
+                        setTimeout(() => el.style.display = 'none', 100);
+                        seg.classList.remove('active');
+                    } else {
+                        el.style.display = 'block';
+                        // small timeout to allow display block to take effect before adding class for animation
+                        setTimeout(() => el.classList.add('show'), 10);
+                        seg.classList.add('active');
+                        // Specific focus logic
+                        if (type === 'where') document.getElementById('input-where').focus();
+                        if (type === 'when') renderCalendar(); // Re-render if needed
+                    }
+                } else {
+                    el.classList.remove('show');
+                    el.style.display = 'none';
+                    seg.classList.remove('active');
+                }
+            });
+        }
+
+        // Close on click outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.filter-wrapper')) {
+                ['where', 'when', 'who'].forEach(t => {
+                    const el = document.getElementById(`popup-${t}`);
+                    const seg = document.getElementById(`seg-${t}`);
+                    el.classList.remove('show');
+                    el.style.display = 'none';
+                    seg.classList.remove('active');
+                });
+            }
+        });
+
+        // ============================
+        // WHERE Logic
+        // ============================
+        const inputWhere = document.getElementById('input-where');
+        inputWhere.addEventListener('input', (e) => {
+            searchState.city = e.target.value;
+        });
+
+        function selectLocation(loc) {
+            searchState.city = loc;
+            inputWhere.value = loc;
+            togglePopup('where'); // toggle closes it since it's open
+            togglePopup('when'); // Open next step
+        }
+
+        // ============================
+        // WHO Logic
+        // ============================
+        function updateGuest(type, change) {
+            const current = searchState.guests[type];
+            let newVal = current + change;
+            if (newVal < 0) newVal = 0;
+            if (type === 'adults' && newVal < 1) newVal = 1; // Min 1 adult
+
+            searchState.guests[type] = newVal;
+
+            // Update UI
+            document.getElementById(`val-${type}`).innerText = newVal;
+            document.getElementById(`btn-${type}-minus`).disabled = (newVal === 0) || (type === 'adults' && newVal === 1);
+
+            // Update Total Input Display
+            const total = searchState.guests.adults + searchState.guests.children;
+            const infants = searchState.guests.infants;
+            let text = `${total} Guest${total !== 1 ? 's' : ''}`;
+            if (infants > 0) text += `, ${infants} Infant${infants !== 1 ? 's' : ''}`;
+            document.getElementById('input-guests').value = text;
+        }
+
+        // ============================
+        // WHEN Logic (Calendar)
+        // ============================
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        searchState.dateTab = 'dates';
+
+        // Initialize Tabs
+        setTimeout(() => {
+            const tabs = document.querySelectorAll('.conf-tab');
+            if (tabs.length >= 3) {
+                tabs[0].onclick = () => switchDateTab('dates', tabs[0]);
+                tabs[1].onclick = () => switchDateTab('months', tabs[1]);
+                tabs[2].onclick = () => switchDateTab('flexible', tabs[2]);
+            }
+        }, 100);
+
+        function switchDateTab(tab, btn) {
+            searchState.dateTab = tab;
+            document.querySelectorAll('.conf-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const flexFooter = document.querySelector('.flexibility-options');
+            if (flexFooter) flexFooter.style.display = (tab === 'dates') ? 'flex' : 'none';
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendar-container');
+            container.innerHTML = '';
+
+            if (searchState.dateTab === 'dates' || !searchState.dateTab) {
+                renderDates(container);
+            } else if (searchState.dateTab === 'months') {
+                renderMonths(container);
+            } else if (searchState.dateTab === 'flexible') {
+                renderFlexible(container);
+            }
+        }
+
+        function renderDates(container) {
+            // Render 2 months
+            for (let i = 0; i < 2; i++) {
+                let m = currentMonth + i;
+                let y = currentYear;
+                if (m > 11) { m -= 12; y++; }
+
+                const monthDiv = document.createElement('div');
+                monthDiv.className = 'calendar-month';
+
+                // Header
+                const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                monthDiv.innerHTML = `<div class="month-header">${monthNames[m]} ${y}</div>`;
+
+                // Grid
+                const grid = document.createElement('div');
+                grid.className = 'days-grid';
+
+                // Days Names
+                ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(d => {
+                    grid.innerHTML += `<div class="day-name">${d}</div>`;
+                });
+
+                // Days
+                const firstDay = new Date(y, m, 1).getDay();
+                const daysInMonth = new Date(y, m + 1, 0).getDate();
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                // Blanks
+                for (let x = 0; x < firstDay; x++) {
+                    grid.innerHTML += `<div></div>`;
+                }
+
+                // Numbers
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dateObj = new Date(y, m, d);
+                    const isPast = dateObj < today;
+                    let classes = 'day-btn';
+
+                    if (isPast) classes += ' disabled';
+
+                    if (!isPast) {
+                        if (searchState.checkIn && dateObj.getTime() === searchState.checkIn.getTime()) classes += ' selected range-start';
+                        if (searchState.checkOut && dateObj.getTime() === searchState.checkOut.getTime()) classes += ' selected range-end';
+                        if (searchState.checkIn && searchState.checkOut && dateObj > searchState.checkIn && dateObj < searchState.checkOut) classes += ' in-range';
+                    }
+
+                    const btn = document.createElement('div');
+                    btn.className = classes;
+                    btn.innerText = d;
+                    if (!isPast) {
+                        btn.onclick = () => handleDateClick(dateObj);
+                    }
+                    grid.appendChild(btn);
+                }
+
+                monthDiv.appendChild(grid);
+                container.appendChild(monthDiv);
+            }
+        }
+
+        function renderMonths(container) {
+            container.innerHTML = `<div style="width:100%; text-align:center; padding:20px;">
+                <div style="font-weight:600; margin-bottom:15px;">When do you want to go?</div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:15px;">
+                    ${Array.from({ length: 12 }).map((_, i) => {
+                const d = new Date();
+                d.setMonth(d.getMonth() + i);
+                const mName = d.toLocaleString('default', { month: 'short' });
+                const y = d.getFullYear();
+                return `<button onclick="selectMonth(${i})" class="flex-pill" style="width:100%; justify-content:center; border:1px solid #ddd; padding:15px; border-radius:12px;">${mName} ${y}</button>`
+            }).join('')}
+                </div>
+            </div>`;
+        }
+
+        function renderFlexible(container) {
+            container.innerHTML = `<div style="width:100%; text-align:center; padding:20px;">
+                <div style="font-weight:600; margin-bottom:15px;">How long would you like to stay?</div>
+                <div style="display:flex; justify-content:center; gap:10px; margin-bottom:20px;">
+                    <button class="flex-pill" onclick="setFlexType('weekend', this)">Weekend</button>
+                    <button class="flex-pill" onclick="setFlexType('week', this)">Week</button>
+                    <button class="flex-pill" onclick="setFlexType('month', this)">Month</button>
+                </div>
+                <div style="font-size:13px; color:#717171;">Select a duration to see availability</div>
+            </div>`;
+        }
+
+        function selectMonth(offset) {
+            const d = new Date();
+            d.setDate(1);
+            d.setMonth(d.getMonth() + offset);
+            // Logic: Set checkIn to 1st of month, checkOut to last of month
+            searchState.checkIn = new Date(d.getFullYear(), d.getMonth(), 1);
+            searchState.checkOut = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+            updateDateInput();
+            togglePopup('when'); // Close
+        }
+
+        function setFlexType(type, btn) {
+            // Simple flexible logic
+            document.querySelectorAll('#calendar-container .flex-pill').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            searchState.flexibilityType = type;
+            // Update input text
+            document.getElementById('input-dates').value = `Any ${type}`;
+        }
+
+        function handleDateClick(date) {
+            if (!searchState.checkIn || (searchState.checkIn && searchState.checkOut)) {
+                // Start new range
+                searchState.checkIn = date;
+                searchState.checkOut = null;
+            } else if (date < searchState.checkIn) {
+                // Reset start if earlier date clicked
+                searchState.checkIn = date;
+            } else if (date.getTime() === searchState.checkIn.getTime()) {
+                // Deselect if same
+                searchState.checkIn = null;
+            } else {
+                // Set End
+                searchState.checkOut = date;
+                // Close popup after selection (optional, but good UX)
+                // togglePopup('when');
+            }
+            renderCalendar();
+            updateDateInput();
+        }
+
+        function updateDateInput() {
+            const fmt = (d) => d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+            if (searchState.checkIn && searchState.checkOut) {
+                document.getElementById('input-dates').value = `${fmt(searchState.checkIn)} – ${fmt(searchState.checkOut)}`;
+            } else if (searchState.checkIn) {
+                document.getElementById('input-dates').value = `${fmt(searchState.checkIn)} – Add dates`;
+            } else {
+                document.getElementById('input-dates').value = '';
+            }
+        }
+
+        function setFlex(days, el) {
+            document.querySelectorAll('.flex-pill').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            searchState.flexibility = days;
+        }
+
+        // ============================
+        // SEARCH EXECUTION
+        // ============================
+        function performFinalSearch() {
+            // Validate?
+            // "Validate inputs" - Minimal validation: Just pass what we have.
+            // If checkin/checkout are missing, we pass null.
+
+            // Format for Existing Function
+            const totalGuests = searchState.guests.adults + searchState.guests.children;
+
+            // Call the wrapper as requested
+            searchShortStayProperties({
+                city: searchState.city,
+                checkIn: searchState.checkIn,
+                checkOut: searchState.checkOut,
+                guests: totalGuests,
+                // Passing extras that might help if backend supports it or for future mapping
+                flexibilityMode: searchState.flexibility
+            });
+        }
+
+        // REQUIRED WRAPPER
+        async function searchShortStayProperties({ city, checkIn, checkOut, guests }) {
+            console.log("Searching Short Stay:", { city, checkIn, checkOut, guests });
+
+            // 1. Map to Existing Function format (`searchProperties(criteria)`)
+            const criteria = {
+                location: city || undefined, // undefined prevents empty string matching if logic uses strict check
+                guests: guests,
+                type: 'short-stay',
+                // Existing searchProperties doesn't take checkIn/Out, but we pass them if logic changes
+                // checkIn: checkIn,
+                // checkOut: checkOut
+            };
+
+            // 2. Call Existing Logic
+            if (typeof window.searchProperties === 'function') {
+                const grid = document.getElementById('property-grid');
+                if (grid) grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:50px;"><h3>Searching...</h3></div>';
+
+                const results = await window.searchProperties(criteria);
+
+                // 3. Render Results (Reuse existing logic)
+                if (results.length > 0) {
+                    grid.innerHTML = results.map(prop => createPropertyCard(prop)).join('');
+                    if (window.initCardSliders) window.initCardSliders();
+                    if (window.setInitialHeartState) window.setInitialHeartState();
+                } else {
+                    grid.innerHTML = `
+                        <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                            <h3>No properties found for your search.</h3>
+                            <p>Try changing your dates or location.</p>
+                            <button class="btn btn-outline" onclick="location.reload()">Clear Filters</button>
+                        </div>
+                    `;
+                }
+            } else {
+                console.error("Main search logic not available");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal & Knowledge Hub | Zen Apartment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <style>
+        .hub-hero {
+            background: linear-gradient(rgba(10, 26, 42, 0.8), rgba(10, 26, 42, 0.8)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Simplified) -->
+    <header style="background: white; border-bottom: 1px solid #eee;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+            <a href="index.html" class="logo"><img src="assets/zenlogo.jpg" height="40"></a>
+            <nav class="nav-links" style="display: flex; gap: 20px;">
+                <a href="index.html">Home</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#docs">Documents</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hub-hero">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Legal & Knowledge Hub</h1>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Your trusted resource for property laws,
+            agreements, and financial tools.</p>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+
+        <!-- Quick Links -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            <div class="tool-card">
+                <h3>📝 Rental Agreements</h3>
+                <p style="color: #666; margin-bottom: 15px;">Standard Assured Shorthold Tenancy (AST) templates and
+                    guides for landlords.</p>
+                <a href="#" style="color: var(--secondary-color); font-weight: 600;">Download Template &rarr;</a>
+            </div>
+            <div class="tool-card">
+                <h3>📋 Buying Checklist</h3>
+                <p style="color: #666; margin-bottom: 15px;">Step-by-step guide from viewing to completion. Don't miss a
+                    detail.</p>
+                <a href="#" style="color: var(--secondary-color); font-weight: 600;">View Checklist &rarr;</a>
+            </div>
+            <div class="tool-card">
+                <h3>🛡️ Compliance Vault</h3>
+                <p style="color: #666; margin-bottom: 15px;">Securely store your ID proofs, deeds, and certificates
+                    (Login required).</p>
+                <a href="dashboard.html" style="color: var(--secondary-color); font-weight: 600;">Go to Vault &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Stamp Duty Calculator -->
+        <div id="calculator"
+            style="background: #f8f9fa; border-radius: 12px; padding: 40px; box-shadow: inset 0 0 20px rgba(0,0,0,0.03);">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h2 style="text-align: center; margin-bottom: 30px;">Stamp Duty Land Tax (SDLT) Calculator</h2>
+
+                <div
+                    style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <label style="font-weight: 600; margin-bottom: 10px; display: block;">Property Price (£)</label>
+                    <input type="number" id="sdlt-price" class="calc-input" placeholder="e.g. 500000"
+                        oninput="calculateSDLT()">
+
+                    <label style="font-weight: 600; margin-bottom: 10px; display: block;">Buyer Type</label>
+                    <select id="sdlt-type" class="calc-input" onchange="calculateSDLT()">
+                        <option value="first">First Time Buyer</option>
+                        <option value="next">Next Home (Moving)</option>
+                        <option value="investor">Additional Property / BTL</option>
+                    </select>
+
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
+                        <span style="display: block; font-size: 0.9rem; color: #666; margin-bottom: 5px;">Estimated
+                            Stamp Duty</span>
+                        <span id="sdlt-result"
+                            style="font-size: 2rem; font-weight: 700; color: var(--secondary-color);">£0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script for Calculator -->
+    <script>
+        function calculateSDLT() {
+            const price = parseFloat(document.getElementById('sdlt-price').value) || 0;
+            const type = document.getElementById('sdlt-type').value;
+            let tax = 0;
+
+            if (type === 'first') {
+                // First Time Buyer Relief (as of latest UK rules approx 2024/25 placeholder)
+                if (price <= 425000) tax = 0;
+                else if (price <= 625000) tax = (price - 425000) * 0.05;
+                else {
+                    // Standard rates if over 625k relief limit
+                    tax = calculateStandard(price);
+                }
+            } else if (type === 'next') {
+                tax = calculateStandard(price);
+            } else if (type === 'investor') {
+                // +3% surcharge
+                tax = calculateStandard(price) + (price * 0.03);
+            }
+
+            document.getElementById('sdlt-result').innerText = '£' + tax.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        function calculateStandard(price) {
+            let tax = 0;
+            // 0 - 250k: 0%
+            // 250k - 925k: 5%
+            // 925k - 1.5m: 10%
+            // > 1.5m: 12%
+
+            if (price > 1500000) {
+                tax += (price - 1500000) * 0.12;
+                tax += (1500000 - 925000) * 0.10;
+                tax += (925000 - 250000) * 0.05;
+            } else if (price > 925000) {
+                tax += (price - 925000) * 0.10;
+                tax += (925000 - 250000) * 0.05;
+            } else if (price > 250000) {
+                tax += (price - 250000) * 0.05;
+            }
+            return tax;
+        }
+    </script>
+
+    <!-- Footer (SEO Optimized) -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand & Bio -->
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="footer-logo-link">
+                        <img src="assets/zenlogo.jpg" alt="Zen Apartments London Logo" class="footer-logo">
+                    </a>
+                    <p class="footer-bio">
+                        Zen Apartments is London's premier luxury rental agency, specializing in high-specification
+                        riverfront properties in Canary Wharf and Central London. Trusted by professionals and
+                        international tenants for exceptional service, verified listings, and seamless relocation
+                        support.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="LinkedIn" class="social-icon">IN</a>
+                        <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+                        <a href="#" aria-label="Facebook" class="social-icon">FB</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="properties-renting.html">Rent an Apartment</a></li>
+                            <li><a href="properties-selling.html">Buy Property</a></li>
+                            <li><a href="properties-short-stay.html">Short-Stay</a></li>
+                            <li><a href="faq.html">Tenant FAQ</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Prime Locations (SEO) -->
+                <div class="footer-col">
+                    <h3>Popular Locations</h3>
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="index.html?search=canary-wharf">Canary Wharf Apartments</a></li>
+                            <li><a href="index.html?search=central-london">Rentals in Central London</a></li>
+                            <li><a href="index.html?search=pan-peninsula">Pan Peninsula Rentals</a></li>
+                            <li><a href="index.html?search=south-quay">South Quay Plaza Homes</a></li>
+                            <li><a href="properties-short-stay.html">Corporate Housing London</a></li>
+                            <li><a href="index.html?search=student">Student Accommodation</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Contact & Legal -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <address class="footer-contact">
+                        <p>
+                            <strong>Zen Apartments UK</strong><br>
+                            Discovery Dock East,<br>
+                            South Quay Square,<br>
+                            London, E14 9RZ
+                        </p>
+                        <p class="contact-item">
+                            <span>&#128222;</span> <a href="tel:+919389449356">+91 9389449356</a>
+                        </p>
+                        <p class="contact-item">
+                            <span>&#9993;</span> <a href="mailto:mykeysuk@gmail.com">mykeysuk@gmail.com</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Footer Bottom: Legal & Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-legal-links">
+                    <a href="legal-hub.html">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Terms & Conditions</a>
+                    <span class="separator">|</span>
+                    <a href="legal-hub.html">Cookie Policy</a>
+                    <span class="separator">|</span>
+                    <a href="admin.html" rel="nofollow">Admin Login</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2024 Zen Apartments UK. All rights reserved. Registered in England & Wales.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
